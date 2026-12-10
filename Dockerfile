@@ -1,4 +1,4 @@
-FROM python:3.8-slim
+FROM python:3.9-slim
 
 RUN apt-get update && mkdir -p /usr/share/man/man1 /usr/share/man/man7
 RUN apt-get install -y libpq-dev postgresql-client gcc
