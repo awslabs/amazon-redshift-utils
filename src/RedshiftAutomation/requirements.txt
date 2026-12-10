@@ -1,4 +1,4 @@
-redshift_connector
+redshift_connector>=2.1.14
 boto3
 requests
 pgpasslib
