@@ -56,7 +56,7 @@ This utility script is to generate Redshift manifest files to be used for `COPY`
 
 # Simple Replay Utility
 
-The [Simple Replay Utility](src/SimpleReplay) helps you to collect and replay cluster workloads. It reads the user activity log files (when audit is enabled) and generates sql files to be replayed. There are two replay tools. One that replays at a arbitrary concurrency and other that tries to reproduce the original cadence of work.
+**Deprecated.** Simple Replay has moved to [Redshift Test Drive](https://github.com/aws/redshift-test-drive) and will be removed from this repository on January 5, 2027. Use Test Drive instead.
 
 
 # Automation Module
