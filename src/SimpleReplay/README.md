@@ -1,4 +1,9 @@
-## NOTE: SimpleReplay has now been moved to [Redshift Test-Drive](https://github.com/aws/redshift-test-drive). While you can still use SimpleReplay, switch to test-drive to get more frequent updates for this tool. [This blog](https://aws.amazon.com/blogs/big-data/find-the-best-amazon-redshift-configuration-for-your-workload-using-redshift-test-drive/) explains how to use Test-Drive. SimpleReplay (this) will be deprecated in favor of Test-Drive by the end of 2023.
+> [!IMPORTANT]
+> **SimpleReplay is deprecated and will be removed from this repository on January 5, 2027.**
+> It has moved to [Redshift Test Drive](https://github.com/aws/redshift-test-drive). This copy gets no further updates. This [blog post](https://aws.amazon.com/blogs/big-data/find-the-best-amazon-redshift-configuration-for-your-workload-using-redshift-test-drive/) explains how to use Test Drive.
+>
+> Open questions or problems as [Test Drive issues](https://github.com/aws/redshift-test-drive/issues).
+
 
 # Simple Replay README
 
