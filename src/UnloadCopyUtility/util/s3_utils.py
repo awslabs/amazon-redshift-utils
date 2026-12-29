@@ -51,16 +51,12 @@ class S3Helper:
         logger.info("Cleaning up S3 Data Staging Location %s" % s3_details.dataStagingPath)
         (stagingBucket, stagingPrefix) = S3Helper.tokenize_s3_path(s3_details.dataStagingRoot)
 
-        objects = self.s3_client.list_objects_v2(Bucket=stagingBucket, Prefix=stagingPrefix)
-        if objects['KeyCount'] > 0:
-            keys_to_delete = []
-            key_number = 1
-            for s3_object in objects['Contents']:
-                if (key_number % 1000) == 0:
-                    self.delete_list_of_keys_from_bucket(keys_to_delete, stagingBucket)
-                    keys_to_delete = []
-                keys_to_delete.append(s3_object['Key'])
-            self.delete_list_of_keys_from_bucket(keys_to_delete, stagingBucket)
+        # each page has at most 1000 keys, which is also the limit for one delete
+        paginator = self.s3_client.get_paginator('list_objects_v2')
+        for page in paginator.paginate(Bucket=stagingBucket, Prefix=stagingPrefix):
+            keys_to_delete = [s3_object['Key'] for s3_object in page.get('Contents', [])]
+            if keys_to_delete:
+                self.delete_list_of_keys_from_bucket(keys_to_delete, stagingBucket)
 
     @staticmethod
     def tokenize_s3_path(path):
