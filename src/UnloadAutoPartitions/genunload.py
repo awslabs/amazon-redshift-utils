@@ -13,7 +13,6 @@ Readme.md has the requirements info.
 
 from __future__ import print_function
 
-import os
 import sys
 
 
@@ -193,7 +192,7 @@ def gen_unload(full_column_list, partition_keys, partition_column_type, schema, 
 
 
 def execute_unload(cursor, conn):
-    with open(os.path.dirname(__file__) + 'unload.sql', 'r') as sql:
+    with open('unload.sql', 'r') as sql:
         unload_commands = sql.read()
 
     for s in unload_commands.split(";"):
